@@ -189,7 +189,9 @@ function final() {
     <div class="photo pop"><img src="${IMGS[N]}" alt=""></div>
     <h1 class="pop">🎉 Felicitats, Varrady! 🎉</h1>
     <p>Ho has endevinat tot.</p>
-    <p>Bon amic invisible! 🎁</p></div>`;
+    <p>Bon amic invisible! 🎁</p>
+    <p style="text-align:center"><button class="keyboard-btn" id="again" style="background:transparent;color:#fff8ec;border:2px solid rgba(255,248,236,.4);font-size:14px;padding:8px 18px;margin-top:28px">↺ Tornar a començar</button></p></div>`;
+  document.getElementById("again").onclick = () => { level = 0; localStorage.removeItem(KEY); render(); };
   burst(250); setTimeout(() => burst(200), 900); setTimeout(() => burst(200), 1900);
 }
 
@@ -220,6 +222,7 @@ function tick() {
   if (parts.length) requestAnimationFrame(tick); else { running = false; cx.clearRect(0, 0, cv.width, cv.height); }
 }
 
+addEventListener("hashchange", () => { if (location.hash === "#reset") { level = 0; localStorage.removeItem(KEY); history.replaceState(null, "", location.pathname); render(); } });
 start();
 </script>
 </body>
